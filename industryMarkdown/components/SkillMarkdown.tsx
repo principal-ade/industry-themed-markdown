@@ -225,18 +225,18 @@ export const SkillMarkdown: React.FC<SkillMarkdownProps> = ({
       >
         <div
           style={{
-            background: '#fff3cd',
-            border: '1px solid #ffc107',
+            background: theme.colors.warningBg,
+            border: `1px solid ${theme.colors.warningBorder}`,
             borderRadius: '8px',
             padding: theme.space[4],
             maxWidth: '600px',
           }}
         >
-          <h2 style={{ color: '#856404', marginTop: 0 }}>Failed to parse SKILL.md</h2>
+          <h2 style={{ color: theme.colors.warningText, marginTop: 0 }}>Failed to parse SKILL.md</h2>
           <p
             style={{
               fontWeight: 600,
-              color: '#856404',
+              color: theme.colors.warningText,
               fontSize: theme.fontSizes[0],
               textTransform: 'uppercase',
               letterSpacing: '0.5px',
@@ -248,12 +248,12 @@ export const SkillMarkdown: React.FC<SkillMarkdownProps> = ({
               !(error instanceof SkillValidationError) &&
               'Error'}
           </p>
-          <p style={{ color: '#856404', margin: `${theme.space[3]} 0` }}>{error.message}</p>
+          <p style={{ color: theme.colors.warningText, margin: `${theme.space[3]} 0` }}>{error.message}</p>
           {error instanceof SkillValidationError && error.field && (
             <p
               style={{
                 fontFamily: theme.fonts.monospace,
-                color: '#856404',
+                color: theme.colors.warningText,
                 fontSize: theme.fontSizes[0],
               }}
             >
@@ -372,7 +372,7 @@ export const SkillMarkdown: React.FC<SkillMarkdownProps> = ({
                           paddingLeft: theme.space[3],
                           paddingRight: theme.space[3],
                           background: theme.colors.primary,
-                          color: theme.colors.background,
+                          color: theme.colors.textOnPrimary,
                           borderRadius: '4px',
                           fontSize: theme.fontSizes[0],
                           fontWeight: 500,

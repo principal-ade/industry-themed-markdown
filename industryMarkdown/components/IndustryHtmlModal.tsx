@@ -39,7 +39,7 @@ export function IndustryHtmlModal({ isOpen, onClose, htmlContent, theme }: Indus
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: theme.colors.overlay,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

@@ -16,7 +16,7 @@ export interface SlidePresentationDiffProps {
   /** The after version of the presentation */
   afterPresentation: MarkdownPresentation;
   /** Theme to apply */
-  theme?: Theme;
+  theme: Theme;
   /** Control whether visible slides automatically capture focus */
   autoFocusOnVisible?: boolean;
   /** Show only slides with changes */
@@ -104,7 +104,7 @@ export function SlidePresentationDiff({
         style={{
           padding: '2rem',
           textAlign: 'center',
-          color: theme?.colors?.text || '#333',
+          color: theme.colors.text,
         }}
       >
         No slides to display
@@ -115,15 +115,15 @@ export function SlidePresentationDiff({
   const getStatusColor = (status: SlideDiff['status']) => {
     switch (status) {
       case 'added':
-        return '#22c55e'; // green
+        return theme.colors.success;
       case 'removed':
-        return '#ef4444'; // red
+        return theme.colors.error;
       case 'modified':
-        return '#f59e0b'; // yellow/orange
+        return theme.colors.warning;
       case 'moved':
-        return '#3b82f6'; // blue
+        return theme.colors.info;
       default:
-        return '#6b7280'; // gray
+        return theme.colors.textMuted;
     }
   };
 
@@ -149,15 +149,15 @@ export function SlidePresentationDiff({
         flexDirection: 'column',
         height: '100vh',
         width: '100%',
-        backgroundColor: theme?.colors?.background || '#ffffff',
-        color: theme?.colors?.text || '#1f2937',
+        backgroundColor: theme.colors.background,
+        color: theme.colors.text,
       }}
     >
       {/* Header with summary */}
       <div
         style={{
           padding: '1rem 2rem',
-          borderBottom: `1px solid ${theme?.colors?.border || '#e5e7eb'}`,
+          borderBottom: `1px solid ${theme.colors.border}`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -170,24 +170,30 @@ export function SlidePresentationDiff({
           <div
             style={{
               fontSize: '0.875rem',
-              color: theme?.colors?.textSecondary || '#6b7280',
+              color: theme.colors.textSecondary,
             }}
           >
             {presentationDiff.summary.added > 0 && (
               <span style={{ marginRight: '1rem' }}>
-                <strong style={{ color: '#22c55e' }}>+{presentationDiff.summary.added}</strong>{' '}
+                <strong style={{ color: theme.colors.successText }}>
+                  +{presentationDiff.summary.added}
+                </strong>{' '}
                 added
               </span>
             )}
             {presentationDiff.summary.removed > 0 && (
               <span style={{ marginRight: '1rem' }}>
-                <strong style={{ color: '#ef4444' }}>-{presentationDiff.summary.removed}</strong>{' '}
+                <strong style={{ color: theme.colors.errorText }}>
+                  -{presentationDiff.summary.removed}
+                </strong>{' '}
                 removed
               </span>
             )}
             {presentationDiff.summary.modified > 0 && (
               <span style={{ marginRight: '1rem' }}>
-                <strong style={{ color: '#f59e0b' }}>~{presentationDiff.summary.modified}</strong>{' '}
+                <strong style={{ color: theme.colors.warningText }}>
+                  ~{presentationDiff.summary.modified}
+                </strong>{' '}
                 modified
               </span>
             )}
@@ -212,8 +218,8 @@ export function SlidePresentationDiff({
       <div
         style={{
           padding: '0.75rem 2rem',
-          backgroundColor: theme?.colors?.surface || '#f9fafb',
-          borderBottom: `1px solid ${theme?.colors?.border || '#e5e7eb'}`,
+          backgroundColor: theme.colors.surface,
+          borderBottom: `1px solid ${theme.colors.border}`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -235,7 +241,7 @@ export function SlidePresentationDiff({
             <span
               style={{
                 fontSize: '0.75rem',
-                color: theme?.colors?.textSecondary || '#6b7280',
+                color: theme.colors.textSecondary,
                 marginLeft: '0.5rem',
               }}
             >
@@ -243,7 +249,7 @@ export function SlidePresentationDiff({
             </span>
           )}
         </div>
-        <div style={{ fontSize: '0.875rem', color: theme?.colors?.textSecondary || '#6b7280' }}>
+        <div style={{ fontSize: '0.875rem', color: theme.colors.textSecondary }}>
           Slide {currentPairIndex + 1} of {visibleDiffs.length}
           {showOnlyChanged && ` (${presentationDiff.slideDiffs.length} total)`}
         </div>
@@ -252,6 +258,7 @@ export function SlidePresentationDiff({
       {/* Book-style dual pane layout */}
       <div style={{ flex: 1, overflow: 'hidden' }}>
         <AnimatedResizableLayout
+          theme={theme}
           defaultSize={50}
           leftPanel={
             <div
@@ -260,9 +267,7 @@ export function SlidePresentationDiff({
                 overflow: 'auto',
                 padding: '2rem',
                 backgroundColor:
-                  currentDiff.status === 'removed'
-                    ? 'rgba(239, 68, 68, 0.05)'
-                    : theme?.colors?.background || '#ffffff',
+                  currentDiff.status === 'removed' ? theme.colors.errorBg : theme.colors.background,
               }}
             >
               {currentDiff.beforeSlide ? (
@@ -272,7 +277,7 @@ export function SlidePresentationDiff({
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       textTransform: 'uppercase',
-                      color: theme?.colors?.textSecondary || '#6b7280',
+                      color: theme.colors.textSecondary,
                       marginBottom: '1rem',
                       letterSpacing: '0.05em',
                     }}
@@ -294,7 +299,7 @@ export function SlidePresentationDiff({
                     alignItems: 'center',
                     justifyContent: 'center',
                     height: '100%',
-                    color: theme?.colors?.textSecondary || '#9ca3af',
+                    color: theme.colors.textSecondary,
                     fontSize: '0.875rem',
                   }}
                 >
@@ -310,9 +315,7 @@ export function SlidePresentationDiff({
                 overflow: 'auto',
                 padding: '2rem',
                 backgroundColor:
-                  currentDiff.status === 'added'
-                    ? 'rgba(34, 197, 94, 0.05)'
-                    : theme?.colors?.background || '#ffffff',
+                  currentDiff.status === 'added' ? theme.colors.successBg : theme.colors.background,
               }}
             >
               {currentDiff.afterSlide ? (
@@ -322,7 +325,7 @@ export function SlidePresentationDiff({
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       textTransform: 'uppercase',
-                      color: theme?.colors?.textSecondary || '#6b7280',
+                      color: theme.colors.textSecondary,
                       marginBottom: '1rem',
                       letterSpacing: '0.05em',
                     }}
@@ -344,7 +347,7 @@ export function SlidePresentationDiff({
                     alignItems: 'center',
                     justifyContent: 'center',
                     height: '100%',
-                    color: theme?.colors?.textSecondary || '#9ca3af',
+                    color: theme.colors.textSecondary,
                     fontSize: '0.875rem',
                   }}
                 >
@@ -360,11 +363,11 @@ export function SlidePresentationDiff({
       <div
         style={{
           padding: '1rem 2rem',
-          borderTop: `1px solid ${theme?.colors?.border || '#e5e7eb'}`,
+          borderTop: `1px solid ${theme.colors.border}`,
           display: 'flex',
           justifyContent: 'center',
           gap: '1rem',
-          backgroundColor: theme?.colors?.surface || '#f9fafb',
+          backgroundColor: theme.colors.surface,
         }}
       >
         <button
@@ -375,9 +378,9 @@ export function SlidePresentationDiff({
             fontSize: '0.875rem',
             fontWeight: 500,
             borderRadius: '0.375rem',
-            border: `1px solid ${theme?.colors?.border || '#d1d5db'}`,
-            backgroundColor: theme?.colors?.background || '#ffffff',
-            color: theme?.colors?.text || '#374151',
+            border: `1px solid ${theme.colors.border}`,
+            backgroundColor: theme.colors.background,
+            color: theme.colors.text,
             cursor: currentPairIndex === 0 ? 'not-allowed' : 'pointer',
             opacity: currentPairIndex === 0 ? 0.5 : 1,
           }}
@@ -392,9 +395,9 @@ export function SlidePresentationDiff({
             fontSize: '0.875rem',
             fontWeight: 500,
             borderRadius: '0.375rem',
-            border: `1px solid ${theme?.colors?.border || '#d1d5db'}`,
-            backgroundColor: theme?.colors?.background || '#ffffff',
-            color: theme?.colors?.text || '#374151',
+            border: `1px solid ${theme.colors.border}`,
+            backgroundColor: theme.colors.background,
+            color: theme.colors.text,
             cursor: currentPairIndex >= visibleDiffs.length - 1 ? 'not-allowed' : 'pointer',
             opacity: currentPairIndex >= visibleDiffs.length - 1 ? 0.5 : 1,
           }}
@@ -408,9 +411,9 @@ export function SlidePresentationDiff({
         style={{
           padding: '0.5rem 2rem',
           fontSize: '0.75rem',
-          color: theme?.colors?.textSecondary || '#9ca3af',
+          color: theme.colors.textSecondary,
           textAlign: 'center',
-          backgroundColor: theme?.colors?.surface || '#f9fafb',
+          backgroundColor: theme.colors.surface,
         }}
       >
         Use ← → arrow keys to navigate | Press F to toggle filter

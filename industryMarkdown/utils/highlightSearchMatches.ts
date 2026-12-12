@@ -77,12 +77,12 @@ export function highlightSearchMatches(content: string, searchQuery: string): st
  * Get theme-aware styles for the mark element
  */
 export const getMarkStyles = (theme: Theme) => ({
-  backgroundColor: theme.colors.highlightBg || theme.colors.highlight || 'rgba(255, 193, 7, 0.25)',
+  backgroundColor: theme.colors.highlightBg,
   color: theme.colors.text,
   padding: '0.05em 0.15em',
   borderRadius: `${theme.radii[0]}px`,
   boxDecoration: 'none',
   fontWeight: 'inherit',
   // Use border instead of box-shadow for better performance with many highlights
-  border: `1px solid ${theme.colors.highlightBorder || 'rgba(255, 193, 7, 0.4)'}`,
+  border: `1px solid ${theme.colors.highlightBorder}`,
 });

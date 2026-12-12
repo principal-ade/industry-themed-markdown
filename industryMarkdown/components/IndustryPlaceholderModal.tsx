@@ -59,7 +59,7 @@ export function IndustryPlaceholderModal({
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          backgroundColor: theme.colors.overlay,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -202,7 +202,7 @@ export function IndustryPlaceholderModal({
                     transition: 'border-color 0.2s ease',
                   }}
                   onFocus={e => {
-                    e.currentTarget.style.borderColor = theme.colors.primary;
+                    e.currentTarget.style.borderColor = theme.colors.focusRing;
                   }}
                   onBlur={e => {
                     e.currentTarget.style.borderColor = theme.colors.border;
@@ -261,7 +261,7 @@ export function IndustryPlaceholderModal({
                   alignItems: 'center',
                   gap: theme.space[2],
                   backgroundColor: theme.colors.primary,
-                  color: 'white',
+                  color: theme.colors.textOnPrimary,
                   fontFamily: theme.fonts.body,
                   transition: 'all 0.2s ease',
                 }}

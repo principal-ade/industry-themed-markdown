@@ -1,6 +1,6 @@
 {
   "name": "themed-markdown",
-  "version": "0.1.128",
+  "version": "0.2.0",
   "description": "Industry-themed markdown renderer with presentation capabilities",
   "type": "module",
   "main": "dist/index.mjs",
@@ -62,8 +62,8 @@
     "yaml": "^2.8.1"
   },
   "peerDependencies": {
-    "@principal-ade/industry-theme": ">=0.1.17",
-    "@principal-ade/panels": ">=1.0.84",
+    "@principal-ade/industry-theme": "^2.0.0",
+    "@principal-ade/panels": "^2.0.0",
     "hast-util-sanitize": ">=4.0.0",
     "highlight.js": ">=11.0.0",
     "lucide-react": ">=0.263.0",
@@ -120,7 +120,7 @@
     "@babel/preset-env": "^7.28.3",
     "@eslint/js": "^9.32.0",
     "@principal-ade/industry-theme": "^2.0.0",
-    "@principal-ade/panels": "^1.0.84",
+    "@principal-ade/panels": "^2.0.0",
     "@storybook/addon-docs": "^10.1.11",
     "@storybook/addon-onboarding": "^10.1.11",
     "@storybook/addon-webpack5-compiler-swc": "^4.0.2",

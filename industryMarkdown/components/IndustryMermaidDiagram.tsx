@@ -450,8 +450,8 @@ ${errorDetails.code}
           <div
             style={{
               padding: theme.space[4],
-              background: `${theme.colors.error}22`,
-              border: `1px solid ${theme.colors.error}`,
+              background: theme.colors.errorBg,
+              border: `1px solid ${theme.colors.errorBorder}`,
               borderRadius: theme.radii[2],
               color: theme.colors.text,
               fontFamily: theme.fonts.monospace,
@@ -480,7 +480,7 @@ ${errorDetails.code}
                     : theme.colors.backgroundSecondary,
                   border: `1px solid ${copiedError ? theme.colors.success : theme.colors.border}`,
                   borderRadius: theme.radii[1],
-                  color: copiedError ? theme.colors.background : theme.colors.text,
+                  color: copiedError ? theme.colors.textOnSuccess : theme.colors.text,
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -599,8 +599,8 @@ ${errorDetails.code}
             <div
               style={{
                 padding: theme.space[4],
-                background: `${theme.colors.error}22`,
-                border: `1px solid ${theme.colors.error}`,
+                background: theme.colors.errorBg,
+                border: `1px solid ${theme.colors.errorBorder}`,
                 borderRadius: theme.radii[2],
                 color: theme.colors.text,
                 fontFamily: theme.fonts.monospace,
@@ -627,7 +627,7 @@ ${errorDetails.code}
                       : theme.colors.backgroundSecondary,
                     border: `1px solid ${copiedError ? theme.colors.success : theme.colors.border}`,
                     borderRadius: theme.radii[1],
-                    color: copiedError ? theme.colors.background : theme.colors.text,
+                    color: copiedError ? theme.colors.textOnSuccess : theme.colors.text,
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',

@@ -26,7 +26,7 @@
         "@babel/preset-env": "^7.28.3",
         "@eslint/js": "^9.32.0",
         "@principal-ade/industry-theme": "^2.0.0",
-        "@principal-ade/panels": "^1.0.84",
+        "@principal-ade/panels": "^2.0.0",
         "@storybook/addon-docs": "^10.1.11",
         "@storybook/addon-onboarding": "^10.1.11",
         "@storybook/addon-webpack5-compiler-swc": "^4.0.2",
@@ -80,8 +80,8 @@
         "zod": "^3.25.76",
       },
       "peerDependencies": {
-        "@principal-ade/industry-theme": ">=0.1.17",
-        "@principal-ade/panels": ">=1.0.84",
+        "@principal-ade/industry-theme": "^2.0.0",
+        "@principal-ade/panels": "^2.0.0",
         "hast-util-sanitize": ">=4.0.0",
         "highlight.js": ">=11.0.0",
         "lucide-react": ">=0.263.0",
@@ -519,7 +519,7 @@
 
     "@principal-ade/markdown-utils": ["@principal-ade/markdown-utils@0.3.4", "", {}, "sha512-ZvJQ78xkBMqIvp2vnzetPrn1AnOJS5w+lH/QzWDpgMEQq3UFuFGfGU912xL6da21qPmI5qiskHo6sGsrPr/ooQ=="],
 
-    "@principal-ade/panels": ["@principal-ade/panels@1.0.84", "", { "dependencies": { "@dnd-kit/core": "^6.3.1", "@dnd-kit/sortable": "^10.0.0", "@dnd-kit/utilities": "^3.2.2" }, "peerDependencies": { "@principal-ade/industry-theme": "^0.1.8", "react": ">=16.8.0", "react-dom": ">=16.8.0", "react-resizable-panels": "^4.0.0" } }, "sha512-d06DUJkjt8NJ7J8lQf++6Rgr2ruEIc8l2gC7titqB+wnC/6IstCGrRcsmho2zI8r6z777UCwASoxBivdWkrIgw=="],
+    "@principal-ade/panels": ["@principal-ade/panels@2.0.0", "", { "dependencies": { "@dnd-kit/core": "^6.3.1", "@dnd-kit/sortable": "^10.0.0", "@dnd-kit/utilities": "^3.2.2" }, "peerDependencies": { "@principal-ade/industry-theme": "^2.0.0", "react": ">=16.8.0", "react-dom": ">=16.8.0", "react-resizable-panels": "^4.0.0" } }, "sha512-MefcdwzGeqNcl29i2Eft3LLkBrpB5BfBl2TCAckCFAfiFt8HrqomQdJrIVVMo/z5STjGLw3Doa7E12wHLP/QoQ=="],
 
     "@rtsao/scc": ["@rtsao/scc@1.1.0", "", {}, "sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g=="],
 

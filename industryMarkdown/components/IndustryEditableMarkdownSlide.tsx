@@ -160,7 +160,7 @@ export const IndustryEditableMarkdownSlide: React.FC<IndustryEditableMarkdownSli
                 gap: theme.space[1],
                 padding: `${theme.space[1]}px ${theme.space[3]}px`,
                 backgroundColor: theme.colors.primary,
-                color: theme.colors.background,
+                color: theme.colors.textOnPrimary,
                 border: 'none',
                 borderRadius: theme.radii[1],
                 fontSize: theme.fontSizes[1],

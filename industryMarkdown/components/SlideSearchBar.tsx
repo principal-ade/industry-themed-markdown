@@ -85,7 +85,7 @@ export const SlideSearchBar: React.FC<SlideSearchBarProps> = ({
           outline: 'none',
         }}
         onFocus={e => {
-          e.currentTarget.style.borderColor = theme.colors.primary;
+          e.currentTarget.style.borderColor = theme.colors.focusRing;
         }}
         onBlur={e => {
           e.currentTarget.style.borderColor = theme.colors.border;
@@ -165,7 +165,7 @@ export const SlideSearchBar: React.FC<SlideSearchBarProps> = ({
                 currentSearchResult === index ? theme.colors.primary : theme.colors.border
               }`,
               borderRadius: theme.radii[2],
-              color: currentSearchResult === index ? theme.colors.background : theme.colors.text,
+              color: currentSearchResult === index ? theme.colors.textOnPrimary : theme.colors.text,
               fontSize: theme.fontSizes[0],
               fontFamily: theme.fonts.monospace,
               cursor: 'pointer',

@@ -358,17 +358,7 @@ export const createIndustryMarkdownComponents = ({
   transformImageUri,
   editable = false,
 }: IndustryMarkdownComponentsProps) => {
-  // Determine if we're in dark mode by checking if background is dark
-  // Convert hex to RGB and calculate luminance
-  const getLuminance = (hex: string): number => {
-    const rgb = hex.replace('#', '').match(/.{2}/g);
-    if (!rgb) return 1; // Default to light if parsing fails
-    const [r, g, b] = rgb.map(x => parseInt(x, 16) / 255);
-    // Use relative luminance formula
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-
-  const darkMode = getLuminance(theme.colors.background) < 0.5;
+  const darkMode = theme.appearance === 'dark';
 
   // Header styles with override support
   const headerStyles = {} as React.CSSProperties;
@@ -776,7 +766,7 @@ export const createIndustryMarkdownComponents = ({
               onLinkClick?.(href || '', e as unknown as MouseEvent);
             }}
             className={props.className}
-            style={{ color: theme.colors.primary, textDecoration: 'underline' }}
+            style={{ color: theme.colors.primaryText, textDecoration: 'underline' }}
           >
             {children}
           </a>
@@ -790,7 +780,7 @@ export const createIndustryMarkdownComponents = ({
             href={href || ''}
             onClick={onLinkClick ? (h, e) => onLinkClick(h, e as unknown as MouseEvent) : undefined}
             className={props.className}
-            style={{ color: theme.colors.primary, textDecoration: 'underline' }}
+            style={{ color: theme.colors.primaryText, textDecoration: 'underline' }}
           >
             {children}
           </LinkWithLoadingIndicator>
@@ -1110,12 +1100,12 @@ export const createIndustryMarkdownComponents = ({
                   style={{
                     padding: `${theme.space[1]}px ${theme.space[2]}px`,
                     backgroundColor: copied
-                      ? theme.colors.success + '22'
+                      ? theme.colors.successBg
                       : darkMode
                         ? theme.colors.backgroundTertiary
                         : theme.colors.backgroundSecondary,
-                    color: copied ? theme.colors.success : theme.colors.textSecondary,
-                    border: `1px solid ${copied ? theme.colors.success : theme.colors.border}`,
+                    color: copied ? theme.colors.successText : theme.colors.textSecondary,
+                    border: `1px solid ${copied ? theme.colors.successBorder : theme.colors.border}`,
                     borderRadius: theme.radii[1],
                     fontSize: theme.fontSizes[0],
                     cursor: 'pointer',
@@ -1158,7 +1148,7 @@ export const createIndustryMarkdownComponents = ({
                     style={{
                       padding: `${theme.space[1]}px ${theme.space[2]}px`,
                       backgroundColor: theme.colors.primary,
-                      color: 'white',
+                      color: theme.colors.textOnPrimary,
                       border: 'none',
                       borderRadius: theme.radii[1],
                       fontSize: theme.fontSizes[0],
@@ -1221,7 +1211,7 @@ export const createIndustryMarkdownComponents = ({
                         key={index}
                         style={{
                           backgroundColor: theme.colors.highlight,
-                          color: theme.colors.primary,
+                          color: theme.colors.primaryText,
                           padding: `${theme.space[0]}px ${theme.space[1]}px`,
                           borderRadius: theme.radii[1],
                           fontWeight: theme.fontWeights.semibold,
@@ -1277,10 +1267,10 @@ export const createIndustryMarkdownComponents = ({
         <code
           style={
             {
-              color: copied ? theme.colors.success : theme.colors.accent,
+              color: copied ? theme.colors.successText : theme.colors.accent,
               fontSize: '0.875em',
               fontFamily: theme.fonts.monospace,
-              backgroundColor: copied ? `${theme.colors.success}22` : undefined,
+              backgroundColor: copied ? theme.colors.successBg : undefined,
               padding: copied ? '0.05em 0.3em' : undefined,
               borderRadius: copied ? theme.radii[1] : undefined,
               // Ensure text color overrides any highlight.js styles. Inline
@@ -1289,7 +1279,7 @@ export const createIndustryMarkdownComponents = ({
               // for genuinely actionable elements. The --inline-code-* pill vars
               // are left unset so the highlightOverrides rules fall back to
               // their transparent/zero defaults.
-              '--text-color': copied ? theme.colors.success : theme.colors.accent,
+              '--text-color': copied ? theme.colors.successText : theme.colors.accent,
             } as React.CSSProperties
           }
           className={cleanClassName ? `inline-code ${cleanClassName}` : 'inline-code'}

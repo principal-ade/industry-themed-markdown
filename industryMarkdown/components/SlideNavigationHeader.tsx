@@ -70,7 +70,7 @@ const HeaderButton: React.FC<HeaderButtonProps> = ({
         }`,
         borderRadius: theme.radii[1],
         color: active
-          ? theme.colors.background
+          ? theme.colors.textOnPrimary
           : disabled
             ? theme.colors.muted
             : isHovered

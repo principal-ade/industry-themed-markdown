@@ -7,7 +7,6 @@ interface IndustryBashCommandDropdownProps {
   commands: BashCommand[];
   allCommands: string;
   onRunCommand: (command: string) => Promise<void>;
-  darkMode?: boolean; // Keep for backward compatibility but not used
   slideIdPrefix: string;
   theme?: Theme; // Optional theme override
 }
@@ -16,7 +15,6 @@ export const IndustryBashCommandDropdown: React.FC<IndustryBashCommandDropdownPr
   commands,
   allCommands,
   onRunCommand,
-  darkMode: _darkMode, // Kept for backward compatibility
   slideIdPrefix: _slideIdPrefix,
   theme: themeOverride,
 }) => {
@@ -53,8 +51,8 @@ export const IndustryBashCommandDropdown: React.FC<IndustryBashCommandDropdownPr
 
   const buttonStyle: React.CSSProperties = {
     padding: `${theme.space[1]}px ${theme.space[2]}px`,
-    backgroundColor: isRunning ? theme.colors.muted : theme.colors.primary,
-    color: theme.colors.background,
+    backgroundColor: isRunning ? theme.colors.backgroundDisabled : theme.colors.primary,
+    color: isRunning ? theme.colors.textDisabled : theme.colors.textOnPrimary,
     border: 'none',
     borderRadius: theme.radii[1],
     fontSize: theme.fontSizes[1],

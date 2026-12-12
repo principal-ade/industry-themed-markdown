@@ -1176,11 +1176,11 @@ export const IndustryMarkdownSlide = React.memo(function IndustryMarkdownSlide({
           mark: ({ children }: { children?: React.ReactNode }) => (
             <mark
               style={{
-                backgroundColor: theme.colors.highlightBg || 'rgba(255, 193, 7, 0.25)',
+                backgroundColor: theme.colors.highlightBg,
                 color: theme.colors.text,
                 padding: '0.05em 0.15em',
                 borderRadius: `${theme.radii[0]}px`,
-                border: `1px solid ${theme.colors.highlightBorder || 'rgba(255, 193, 7, 0.4)'}`,
+                border: `1px solid ${theme.colors.highlightBorder}`,
                 fontWeight: 'inherit',
                 textDecoration: 'none',
               }}
@@ -1387,7 +1387,7 @@ export const IndustryMarkdownSlide = React.memo(function IndustryMarkdownSlide({
         position: 'relative',
         backgroundColor: transparentBackground
           ? 'transparent'
-          : (theme.colors.backgroundDark ?? theme.colors.background),
+          : theme.colors.backgroundDark,
         color: theme.colors.text,
         fontFamily: theme.fonts.body,
         padding: finalPadding,

@@ -473,7 +473,7 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                           border: 'none',
                           borderRadius: theme.radii[1],
                           color:
-                            currentSlide === index ? theme.colors.background : theme.colors.text,
+                            currentSlide === index ? theme.colors.textOnPrimary : theme.colors.text,
                           fontSize: theme.fontSizes[1],
                           fontFamily: theme.fonts.body,
                           textAlign: 'left',
@@ -526,7 +526,7 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                               height: '60%',
                               backgroundColor:
                                 currentSlide === index
-                                  ? theme.colors.background
+                                  ? theme.colors.textOnPrimary
                                   : theme.colors.primary,
                               borderRadius: '0 2px 2px 0',
                             }}
@@ -636,7 +636,7 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                           border: 'none',
                           borderRadius: theme.radii[1],
                           color:
-                            currentSlide === index ? theme.colors.background : theme.colors.text,
+                            currentSlide === index ? theme.colors.textOnPrimary : theme.colors.text,
                           fontSize: theme.fontSizes[1],
                           fontFamily: theme.fonts.body,
                           textAlign: 'left',
@@ -689,7 +689,7 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                               height: '60%',
                               backgroundColor:
                                 currentSlide === index
-                                  ? theme.colors.background
+                                  ? theme.colors.textOnPrimary
                                   : theme.colors.primary,
                               borderRadius: '0 2px 2px 0',
                             }}
@@ -812,7 +812,8 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                           currentSlide === index ? theme.colors.primary : 'transparent',
                         border: 'none',
                         borderRadius: theme.radii[1],
-                        color: currentSlide === index ? theme.colors.background : theme.colors.text,
+                        color:
+                          currentSlide === index ? theme.colors.textOnPrimary : theme.colors.text,
                         fontSize: theme.fontSizes[1],
                         fontFamily: theme.fonts.body,
                         textAlign: 'left',
@@ -865,7 +866,7 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                             height: '60%',
                             backgroundColor:
                               currentSlide === index
-                                ? theme.colors.background
+                                ? theme.colors.textOnPrimary
                                 : theme.colors.primary,
                             borderRadius: '0 2px 2px 0',
                           }}
@@ -887,7 +888,7 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                  backgroundColor: theme.colors.overlay,
                   zIndex: 9,
                   cursor: 'pointer',
                 }}

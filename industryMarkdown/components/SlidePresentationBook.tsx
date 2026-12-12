@@ -515,7 +515,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                             backgroundColor: isCurrentPage ? theme.colors.primary : 'transparent',
                             border: 'none',
                             borderRadius: theme.radii[1],
-                            color: isCurrentPage ? theme.colors.background : theme.colors.text,
+                            color: isCurrentPage ? theme.colors.textOnPrimary : theme.colors.text,
                             fontSize: theme.fontSizes[1],
                             fontFamily: theme.fonts.body,
                             textAlign: 'left',
@@ -569,7 +569,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                                 width: '3px',
                                 height: '60%',
                                 backgroundColor: isCurrentPage
-                                  ? theme.colors.background
+                                  ? theme.colors.textOnPrimary
                                   : theme.colors.primary,
                                 borderRadius: '0 2px 2px 0',
                               }}
@@ -684,7 +684,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                             backgroundColor: isCurrentPage ? theme.colors.primary : 'transparent',
                             border: 'none',
                             borderRadius: theme.radii[1],
-                            color: isCurrentPage ? theme.colors.background : theme.colors.text,
+                            color: isCurrentPage ? theme.colors.textOnPrimary : theme.colors.text,
                             fontSize: theme.fontSizes[1],
                             fontFamily: theme.fonts.body,
                             textAlign: 'left',
@@ -738,7 +738,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                                 width: '3px',
                                 height: '60%',
                                 backgroundColor: isCurrentPage
-                                  ? theme.colors.background
+                                  ? theme.colors.textOnPrimary
                                   : theme.colors.primary,
                                 borderRadius: '0 2px 2px 0',
                               }}
@@ -884,7 +884,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                           backgroundColor: isCurrentPage ? theme.colors.primary : 'transparent',
                           border: 'none',
                           borderRadius: theme.radii[1],
-                          color: isCurrentPage ? theme.colors.background : theme.colors.text,
+                          color: isCurrentPage ? theme.colors.textOnPrimary : theme.colors.text,
                           fontSize: theme.fontSizes[1],
                           fontFamily: theme.fonts.body,
                           textAlign: 'left',
@@ -936,7 +936,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                               width: '3px',
                               height: '60%',
                               backgroundColor: isCurrentPage
-                                ? theme.colors.background
+                                ? theme.colors.textOnPrimary
                                 : theme.colors.primary,
                               borderRadius: '0 2px 2px 0',
                             }}
@@ -959,7 +959,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                  backgroundColor: theme.colors.overlay,
                   zIndex: 9,
                   cursor: 'pointer',
                 }}
@@ -1102,7 +1102,7 @@ export const SlidePresentationBook: React.FC<SlidePresentationBookProps> = ({
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: theme.colors.textSecondary || theme.colors.muted,
+                            color: theme.colors.textSecondary,
                             fontSize: theme.fontSizes[1],
                             fontFamily: theme.fonts.body,
                             fontStyle: 'italic',

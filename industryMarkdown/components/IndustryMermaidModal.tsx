@@ -61,7 +61,7 @@ export function IndustryMermaidModal({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.9)', // Darker backdrop overlay
+    backgroundColor: theme.colors.overlay,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
