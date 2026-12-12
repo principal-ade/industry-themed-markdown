@@ -4,7 +4,9 @@ import React from 'react';
 
 import { DocumentView } from '../../industryMarkdown/components/DocumentView';
 import {
+  engineeringLogDarkTheme,
   engineeringLogTheme,
+  engineeringPaperDarkTheme,
   engineeringPaperTheme,
 } from '../../industryMarkdown/themes/engineeringLogThemes';
 
@@ -138,4 +140,12 @@ export const TechServiceManual: Story = {
 
 export const EngineeringPaper: Story = {
   render: () => <LogPreview theme={engineeringPaperTheme} />,
+};
+
+export const TechServiceManualDark: Story = {
+  render: () => <LogPreview theme={engineeringLogDarkTheme} />,
+};
+
+export const EngineeringPaperDark: Story = {
+  render: () => <LogPreview theme={engineeringPaperDarkTheme} />,
 };

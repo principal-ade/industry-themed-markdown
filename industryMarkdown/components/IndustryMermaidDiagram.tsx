@@ -158,7 +158,7 @@ export function IndustryMermaidDiagram({
   // opt in define. When present (and chrome is shown), the diagram container is
   // rendered over a faint minor+major graph grid so the framed diagram reads
   // like a drawing on engineering paper.
-  const gridColor = (theme.colors as Record<string, string | undefined>).backgroundGrid;
+  const gridColor = (theme.colors as unknown as Record<string, string | undefined>).backgroundGrid;
   const gridBackground = gridColor
     ? {
         // Same 1px weight for every line; the major grid sits at a *lower*

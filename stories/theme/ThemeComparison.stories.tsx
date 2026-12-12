@@ -12,7 +12,7 @@ import React, { useState } from 'react';
 
 // Component to show theme details
 const ThemeShowcase = () => {
-  const { theme, mode, setMode } = useTheme();
+  const { theme } = useTheme();
 
   return (
     <div
@@ -43,51 +43,8 @@ const ThemeShowcase = () => {
           fontFamily: theme.fonts.body,
         }}
       >
-        Current mode: <strong>{mode || 'default'}</strong>
+        Appearance: <strong>{theme.appearance}</strong>
       </p>
-
-      {/* Mode switcher for themes that have modes */}
-      {theme.modes && Object.keys(theme.modes).length > 0 && (
-        <div
-          style={{
-            display: 'flex',
-            gap: '8px',
-            marginBottom: '32px',
-          }}
-        >
-          <button
-            onClick={() => setMode('')}
-            style={{
-              padding: '12px 24px',
-              backgroundColor: !mode ? theme.colors.primary : theme.colors.muted,
-              color: !mode ? '#ffffff' : theme.colors.text,
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontFamily: theme.fonts.body,
-            }}
-          >
-            Light
-          </button>
-          {Object.keys(theme.modes).map(modeName => (
-            <button
-              key={modeName}
-              onClick={() => setMode(modeName)}
-              style={{
-                padding: '12px 24px',
-                backgroundColor: mode === modeName ? theme.colors.primary : theme.colors.muted,
-                color: mode === modeName ? '#ffffff' : theme.colors.text,
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                fontFamily: theme.fonts.body,
-              }}
-            >
-              {modeName.charAt(0).toUpperCase() + modeName.slice(1)}
-            </button>
-          ))}
-        </div>
-      )}
 
       {/* Typography Examples */}
       <div

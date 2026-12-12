@@ -41,7 +41,7 @@ const preview: Preview = {
       // to it). Keeps Storybook color-accurate with the app, including the
       // theme-driven mermaid/diagram palette.
       return (
-        <ThemeProvider theme={slateNeonTheme} initialMode="dark">
+        <ThemeProvider theme={slateNeonTheme}>
           <Story />
         </ThemeProvider>
       );

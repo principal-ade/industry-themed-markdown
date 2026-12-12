@@ -1,20 +1,20 @@
 import {
-  ThemeProvider,
   useTheme,
   theme as defaultTheme,
-  addMode,
 } from '@principal-ade/industry-theme';
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
 
+import { VariantProvider, addVariant, useVariant, variantSet } from '../../stories/theme/themeVariants';
+
 import { SlidePresentation } from './SlidePresentation';
 
 // Create a theme with multiple modes using the new theme helpers
-const themeWithAllModes = addMode(
-  addMode(
-    addMode(
-      addMode(
-        addMode(defaultTheme, 'preview', {
+const themeWithAllModes = addVariant(
+  addVariant(
+    addVariant(
+      addVariant(
+        addVariant(variantSet(defaultTheme), 'preview', {
           // Preview mode - Warm, rich colors with parchment background
           text: '#361B1B',
           background: '#F6F2EA',
@@ -139,7 +139,8 @@ const SlidePresentationWithThemeSwitcher = ({
   slides,
   ...props
 }: SlidePresentationWithThemeSwitcherProps) => {
-  const { theme, mode, setMode } = useTheme();
+  const { theme } = useTheme();
+  const { mode, setMode } = useVariant();
 
   return (
     <div style={{ height: '100vh', width: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -222,9 +223,9 @@ const SlidePresentationWithThemeSwitcher = ({
 // Wrapper component with ThemeProvider
 const SlidePresentationWithThemeWrapper = (props: SlidePresentationWithThemeSwitcherProps) => {
   return (
-    <ThemeProvider theme={themeWithAllModes}>
+    <VariantProvider set={themeWithAllModes}>
       <SlidePresentationWithThemeSwitcher {...props} />
-    </ThemeProvider>
+    </VariantProvider>
   );
 };
 

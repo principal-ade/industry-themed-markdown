@@ -4,14 +4,15 @@ import {
   theme as defaultTheme,
   overrideColors,
   makeTheme,
-  addMode,
 } from '@principal-ade/industry-theme';
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
 
-// Create a theme with multiple modes
-const themeWithModes = addMode(
-  addMode(defaultTheme, 'dark', {
+import { VariantProvider, addVariant, useVariant, variantSet } from './themeVariants';
+
+// Create named variants of the theme
+const themeWithModes = addVariant(
+  addVariant(variantSet(defaultTheme), 'dark', {
     text: '#e4e4e7',
     background: '#18181b',
     primary: '#f59e0b',
@@ -38,7 +39,8 @@ const themeWithModes = addMode(
 
 // Demo component that uses the theme
 const ThemeDemoComponent = () => {
-  const { theme, mode, setMode } = useTheme();
+  const { theme } = useTheme();
+  const { mode, setMode } = useVariant();
 
   return (
     <div
@@ -169,7 +171,7 @@ const ThemeDemoComponent = () => {
           This demo shows how theme modes work. The colors change based on the selected mode.
         </p>
         <p style={{ color: theme.colors.textSecondary, marginTop: '8px' }}>
-          The mode is persisted in localStorage and will be remembered on page refresh.
+          Each variant is a complete theme built with overrideColors; switching hands a different theme to ThemeProvider.
         </p>
       </div>
     </div>
@@ -179,9 +181,9 @@ const ThemeDemoComponent = () => {
 // Story wrapper with ThemeProvider
 const ThemeHelperDemo = () => {
   return (
-    <ThemeProvider theme={themeWithModes}>
+    <VariantProvider set={themeWithModes}>
       <ThemeDemoComponent />
-    </ThemeProvider>
+    </VariantProvider>
   );
 };
 

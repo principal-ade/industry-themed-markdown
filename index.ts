@@ -110,4 +110,9 @@ export {
 } from '@principal-ade/industry-theme';
 
 // Engineering log themes (refined in-repo)
-export { engineeringLogTheme, engineeringPaperTheme } from './industryMarkdown/themes/engineeringLogThemes';
+export {
+  engineeringLogTheme,
+  engineeringLogDarkTheme,
+  engineeringPaperTheme,
+  engineeringPaperDarkTheme,
+} from './industryMarkdown/themes/engineeringLogThemes';

@@ -2,8 +2,8 @@
  * Engineering Log themes
  *
  * Two looks for engineering-log style markdown, defined here in-repo while the
- * aesthetic is being refined. Both are Theme UI spec-compliant and expose a
- * light base with a `dark` mode so the same theme works for day/blueprint
+ * aesthetic is being refined. Each comes as a light theme and a dark
+ * counterpart (`...DarkTheme`), so the same look works for day/blueprint
  * reading and night/terminal reading.
  *
  * - `engineeringLogTheme`  — Tech / service manual: blueprint grid, sharp
@@ -12,14 +12,20 @@
  *   typewriter monospace body, faint gridline borders, redline-pen accents.
  */
 
-import type { Theme } from '@principal-ade/industry-theme';
+import { deriveSemanticColors } from '@principal-ade/industry-theme';
+import type { Theme, ThemeBaseColors } from '@principal-ade/industry-theme';
 
 // Engineering-log themes carry one extra color role that the shared Theme
 // interface doesn't know about: `backgroundGrid`, the faint graph-paper grid
 // painted behind framed mermaid diagrams. Components read it defensively and
-// ignore it when absent, so it survives the mode/merge helpers (which spread
-// `colors` wholesale) untouched.
-type EngineeringLogColors = Theme['colors'] & { backgroundGrid: string };
+// ignore it when absent.
+type EngineeringLogBaseColors = ThemeBaseColors & { backgroundGrid: string };
+
+/** The base colors plus the semantic tokens derived from them. */
+const withSemanticColors = (base: EngineeringLogBaseColors): Theme['colors'] => ({
+  ...base,
+  ...deriveSemanticColors(base),
+});
 
 // Shared scale values (identical across both themes; only colors, fonts,
 // radii, and shadows differ).
@@ -51,6 +57,7 @@ const zIndices: Theme['zIndices'] = [0, 1, 10, 20, 30, 40, 50];
 // ink, drafting-orange (redline) accents, and square corners throughout.
 
 export const engineeringLogTheme: Theme = {
+  appearance: 'light',
   space,
   fontSizes,
   fontScale: 1.0,
@@ -79,7 +86,7 @@ export const engineeringLogTheme: Theme = {
     '0 8px 16px 0 rgba(18, 41, 66, 0.2)',
   ],
 
-  colors: {
+  colors: withSemanticColors({
     // Base colors — light blueprint paper
     text: '#1a2b3c', // Technical ink
     background: '#f2f6fb', // Light drafting-table blue
@@ -118,50 +125,7 @@ export const engineeringLogTheme: Theme = {
     textOnPrimary: '#ffffff', // White on blueprint blue
     textOnSecondary: '#ffffff', // White on deeper blue
     textOnAccent: '#0c1b29', // Dark navy on drafting orange
-  } as EngineeringLogColors,
-
-  modes: {
-    dark: {
-      // Base colors — blueprint at night
-      text: '#d7e3ee', // Light blueprint ink
-      background: '#0c1620', // Deep blueprint navy
-      primary: '#4d8fd6', // Lighter blueprint blue
-      secondary: '#69a3e0', // Hover blue
-      accent: '#f0a050', // Brighter drafting orange
-      highlight: '#16273a', // Navy highlight
-      muted: '#1a2c40', // Muted navy
-
-      // Status colors
-      success: '#4c9a6b',
-      warning: '#d9a23e',
-      error: '#e06057',
-      info: '#4d8fd6',
-
-      // Additional semantic colors
-      border: '#22364a', // Dim navy gridline
-      backgroundSecondary: '#101e2c', // Slightly lighter navy
-      backgroundTertiary: '#15273a', // Even lighter navy
-      backgroundLight: '#0a131c', // Deeper navy
-      backgroundDark: '#081018', // Container backdrop
-      backgroundHover: '#1a3050', // Blue hover
-      surface: '#12202e', // Navy surface
-      textSecondary: '#9db4c9', // Light slate
-      textTertiary: '#6f879e', // Mid slate
-      textMuted: '#567083', // Faded slate
-
-      // Search highlight colors
-      highlightBg: '#3a2a10', // Dark orange tint
-      highlightBorder: '#d9750a', // Drafting-orange border
-
-      // Faint graph-paper grid behind framed mermaid diagrams
-      backgroundGrid: '#2c4a66',
-
-      // Text on primary background
-      textOnPrimary: '#081018', // Navy on lighter blue
-      textOnSecondary: '#081018', // Navy on hover blue
-      textOnAccent: '#0c1620', // Navy on drafting orange
-    } as EngineeringLogColors,
-  },
+  }),
 
   buttons: {
     primary: {
@@ -224,6 +188,52 @@ export const engineeringLogTheme: Theme = {
   },
 };
 
+/** Tech / Service Manual, dark counterpart. */
+export const engineeringLogDarkTheme: Theme = {
+  ...engineeringLogTheme,
+  appearance: 'dark',
+  colors: withSemanticColors({
+    // Base colors — blueprint at night
+    text: '#d7e3ee', // Light blueprint ink
+    background: '#0c1620', // Deep blueprint navy
+    primary: '#4d8fd6', // Lighter blueprint blue
+    secondary: '#69a3e0', // Hover blue
+    accent: '#f0a050', // Brighter drafting orange
+    highlight: '#16273a', // Navy highlight
+    muted: '#1a2c40', // Muted navy
+
+    // Status colors
+    success: '#4c9a6b',
+    warning: '#d9a23e',
+    error: '#e06057',
+    info: '#4d8fd6',
+
+    // Additional semantic colors
+    border: '#22364a', // Dim navy gridline
+    backgroundSecondary: '#101e2c', // Slightly lighter navy
+    backgroundTertiary: '#15273a', // Even lighter navy
+    backgroundLight: '#0a131c', // Deeper navy
+    backgroundDark: '#081018', // Container backdrop
+    backgroundHover: '#1a3050', // Blue hover
+    surface: '#12202e', // Navy surface
+    textSecondary: '#9db4c9', // Light slate
+    textTertiary: '#6f879e', // Mid slate
+    textMuted: '#567083', // Faded slate
+
+    // Search highlight colors
+    highlightBg: '#3a2a10', // Dark orange tint
+    highlightBorder: '#d9750a', // Drafting-orange border
+
+    // Faint graph-paper grid behind framed mermaid diagrams
+    backgroundGrid: '#2c4a66',
+
+    // Text on primary background
+    textOnPrimary: '#081018', // Navy on lighter blue
+    textOnSecondary: '#081018', // Navy on hover blue
+    textOnAccent: '#0c1620', // Navy on drafting orange
+  }),
+};
+
 // ---------------------------------------------------------------------------
 // White Engineering Paper
 // ---------------------------------------------------------------------------
@@ -232,6 +242,7 @@ export const engineeringLogTheme: Theme = {
 // gridline borders, and a redline-pen accent for emphasis.
 
 export const engineeringPaperTheme: Theme = {
+  appearance: 'light',
   space,
   fontSizes,
   fontScale: 1.0,
@@ -259,7 +270,7 @@ export const engineeringPaperTheme: Theme = {
     '0 8px 16px 0 rgba(60, 45, 20, 0.18)',
   ],
 
-  colors: {
+  colors: withSemanticColors({
     // Base colors — warm white paper
     text: '#212121', // Ink
     background: '#fbf9f2', // Warm manila paper
@@ -298,50 +309,7 @@ export const engineeringPaperTheme: Theme = {
     textOnPrimary: '#ffffff', // White on pen blue
     textOnSecondary: '#ffffff', // White on darker pen blue
     textOnAccent: '#ffffff', // White on redline red
-  } as EngineeringLogColors,
-
-  modes: {
-    dark: {
-      // Base colors — dark ink pad
-      text: '#d8d3c5', // Warm off-white
-      background: '#161513', // Dark paper
-      primary: '#6b9ad9', // Lighter pen blue
-      secondary: '#88ace3', // Hover blue
-      accent: '#e07066', // Brighter redline
-      highlight: '#26231d', // Dark pencil tint
-      muted: '#2b2822', // Dark pencil grey
-
-      // Status colors
-      success: '#5da370',
-      warning: '#d3a23f',
-      error: '#e07066',
-      info: '#6b9ad9',
-
-      // Additional semantic colors
-      border: '#3a352c', // Faint dark gridline
-      backgroundSecondary: '#1e1c18', // Slightly lighter paper
-      backgroundTertiary: '#27231d', // Even lighter paper
-      backgroundLight: '#121110', // Deeper paper
-      backgroundDark: '#100f0d', // Container backdrop
-      backgroundHover: '#2b2620', // Pencil hover
-      surface: '#201d18', // Dark card
-      textSecondary: '#b3ac9c', // Light pencil
-      textTertiary: '#857e70', // Mid pencil
-      textMuted: '#6a6356', // Faded pencil
-
-      // Search highlight colors
-      highlightBg: '#4a3a12', // Dark highlighter
-      highlightBorder: '#e0a63c', // Stronger highlighter
-
-      // Faint graph-paper grid behind framed mermaid diagrams
-      backgroundGrid: '#45423a',
-
-      // Text on primary background
-      textOnPrimary: '#161513', // Dark paper on lighter blue
-      textOnSecondary: '#161513', // Dark paper on hover blue
-      textOnAccent: '#161513', // Dark paper on brighter redline
-    } as EngineeringLogColors,
-  },
+  }),
 
   buttons: {
     primary: {
@@ -402,4 +370,50 @@ export const engineeringPaperTheme: Theme = {
       borderRadius: 2,
     },
   },
+};
+
+/** White Engineering Paper, dark counterpart. */
+export const engineeringPaperDarkTheme: Theme = {
+  ...engineeringPaperTheme,
+  appearance: 'dark',
+  colors: withSemanticColors({
+    // Base colors — dark ink pad
+    text: '#d8d3c5', // Warm off-white
+    background: '#161513', // Dark paper
+    primary: '#6b9ad9', // Lighter pen blue
+    secondary: '#88ace3', // Hover blue
+    accent: '#e07066', // Brighter redline
+    highlight: '#26231d', // Dark pencil tint
+    muted: '#2b2822', // Dark pencil grey
+
+    // Status colors
+    success: '#5da370',
+    warning: '#d3a23f',
+    error: '#e07066',
+    info: '#6b9ad9',
+
+    // Additional semantic colors
+    border: '#3a352c', // Faint dark gridline
+    backgroundSecondary: '#1e1c18', // Slightly lighter paper
+    backgroundTertiary: '#27231d', // Even lighter paper
+    backgroundLight: '#121110', // Deeper paper
+    backgroundDark: '#100f0d', // Container backdrop
+    backgroundHover: '#2b2620', // Pencil hover
+    surface: '#201d18', // Dark card
+    textSecondary: '#b3ac9c', // Light pencil
+    textTertiary: '#857e70', // Mid pencil
+    textMuted: '#6a6356', // Faded pencil
+
+    // Search highlight colors
+    highlightBg: '#4a3a12', // Dark highlighter
+    highlightBorder: '#e0a63c', // Stronger highlighter
+
+    // Faint graph-paper grid behind framed mermaid diagrams
+    backgroundGrid: '#45423a',
+
+    // Text on primary background
+    textOnPrimary: '#161513', // Dark paper on lighter blue
+    textOnSecondary: '#161513', // Dark paper on hover blue
+    textOnAccent: '#161513', // Dark paper on brighter redline
+  }),
 };
